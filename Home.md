@@ -1,10 +1,9 @@
-**# ODOO PLM THE FIRST ODOO PLM**
-
+![](https://www.omniasolutions.website/web/image/9652/odoo_plm_2019_light.png)
 ***
 
-The Best way to test the odooplm module is to use our on line version at https://www.odooplm.cloud/
-**username:** odooplm
-**password:** odooplm
+The Best way to test the odooplm module is to use our on line version at https://www.odoo.sh/project/odooplm/builds
+**username:** admin
+**password:** admin
 
 The client can be downloaded from:
 [![Download OdooPLM](https://a.fsdn.com/con/app/sf-download-button)](https://sourceforge.net/projects/openerpplm/files/latest/download)
