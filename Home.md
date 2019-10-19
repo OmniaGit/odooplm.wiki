@@ -5,8 +5,12 @@ The Best way to test the odooplm module is to use our on line version at https:/
 **username:** admin
 **password:** admin
 
-The client can be downloaded from:
+The Stable client can be downloaded from:
 [![Download OdooPLM](https://a.fsdn.com/con/app/sf-download-button)](https://sourceforge.net/projects/openerpplm/files/latest/download)
+More advanced client feature can be downloaded at:
+
+[Development](https://sourceforge.net/projects/openerpplm/files/Client/Development/)
+[Candidate](https://sourceforge.net/projects/openerpplm/files/Client/Development/)
 
 You get video at:
 https://sourceforge.net/p/openerpplm/home/Video/
