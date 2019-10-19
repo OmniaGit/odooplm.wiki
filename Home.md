@@ -14,6 +14,10 @@ More advanced client feature can be downloaded at:
 [Candidate](https://sourceforge.net/projects/openerpplm/files/Client/Development/)  
 
 ***
+
+[Release Notes](https://www.omniasolutions.website/page/odoo-plm-release-history)
+
+***
 Documentation info link  
 [Video](https://sourceforge.net/p/openerpplm/home/Video/)  
 [Documentation](https://sourceforge.net/p/openerpplm/home/Documentation/)  
