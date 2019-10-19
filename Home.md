@@ -7,12 +7,13 @@ The Best way to test the odooplm module is to use our on line version at https:/
 **password:** odooplm
 
 The client can be downloaded from:
-https://sourceforge.net/projects/openerpplm/files/Client/Stable/
+[![Download OdooPLM](https://a.fsdn.com/con/app/sf-download-button)](https://sourceforge.net/projects/openerpplm/files/latest/download)
 
 You get video at:
 https://sourceforge.net/p/openerpplm/home/Video/
 
 And documentation at:
 https://sourceforge.net/p/openerpplm/home/Documentation/
+
 
 If you need a special user for your private data just send an e mail to info@omniasolutions.eu
