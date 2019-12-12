@@ -4,7 +4,7 @@
 The Best way to test the odooplm module is to use our on line version at https://www.odoo.sh/project/odooplm/builds  
 **username:** admin  
 **password:** admin  
-
+if no PLM icon is shown, please go to the admin user and set it ase plm administrator
 ***
 
 The Stable client can be downloaded at:  
