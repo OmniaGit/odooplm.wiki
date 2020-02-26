@@ -13,6 +13,9 @@ More advanced client feature can be downloaded at:
 [Development](https://sourceforge.net/projects/openerpplm/files/Client/Development/)  
 [Candidate](https://sourceforge.net/projects/openerpplm/files/Client/Development/)  
 
+To Login use the port 80 in http as follow:
+
+[How to Login](https://www.omniasolutions.website/blog/our-blog-1/post/login-odooplm-to-odoo-sh-34#scrollTop=0)
 ***
 
 [Release Notes](https://www.omniasolutions.website/page/odoo-plm-release-history)
