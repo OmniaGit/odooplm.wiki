@@ -6,7 +6,10 @@ The Best way to test the odooplm module is to use our on line version at https:/
 **password:** admin  
 **# if no PLM icon is shown, please go to the admin user and set it as plm administrator**
 ***
-
+we also provide a V12 live instance at the following address [Odoo](https://www.odooplm.cloud)
+**username:** odooplm  
+**password:** odooplm
+***
 The Stable client can be downloaded at:  
 [![Download OdooPLM](https://a.fsdn.com/con/app/sf-download-button)](https://sourceforge.net/projects/openerpplm/files/latest/download)  
 More advanced client feature can be downloaded at:  
