@@ -39,4 +39,4 @@ Documentation info link
 ***
 
 
-If you need a special environment to test the solutions we can provide a clout server.. just send an e mail to info@omniasolutions.eu
+If you need a special environment to test the solutions we can provide a cloud server.. just send an e mail to info@omniasolutions.eu
