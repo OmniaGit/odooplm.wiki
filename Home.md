@@ -1,5 +1,6 @@
 ![](https://www.omniasolutions.website/web/image/9652/odoo_plm_2019_light.png)
 ***
+OdooPLM website available at https://odooplm.omniasolutions.website/
 
 The Best way to test the odooplm module is to use our on line version at https://www.odoo.sh/project/odooplm/builds  
 **username:** admin  
