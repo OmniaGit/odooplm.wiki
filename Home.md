@@ -2,13 +2,7 @@
 ***
 OdooPLM website available at https://odooplm.omniasolutions.website/
 
-The Best way to test the odooplm module is to use our on line version at https://www.odoo.sh/project/odooplm/builds  
-**username:** admin  
-**password:** admin  
-**# if no PLM icon is shown, please go to the admin user and set it as plm administrator**
-***
-
-we also provide a V12 live instance at the following address [Odoo](https://www.odooplm.cloud)
+we also provide live instance at the following address [Odoo](https://www.v15.odooplm.cloud)
 
 **username:** odooplm  
 **password:** odooplm
