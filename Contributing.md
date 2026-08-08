@@ -8,6 +8,7 @@ Contributions are welcome — bug fixes, new modules, documentation and translat
 - `mirror_document_server/` is a **standalone Flask service**, not an Odoo module.
 - `documents/` holds legacy design documents.
 - The development branch for this Odoo series is **`19.0`**. Each major Odoo version has its own branch.
+- The Docker images and the Compose stack live in a **separate repository**: [OmniaGit/DockerOdooPLM](https://github.com/OmniaGit/DockerOdooPLM).
 
 ## Before you start
 
@@ -20,42 +21,56 @@ Contributions are welcome — bug fixes, new modules, documentation and translat
 
 ## Coding standards
 
-The repo follows the **OCA (Odoo Community Association)** conventions and enforces them with `pre-commit`. The configured tools include:
+The repo follows the **OCA (Odoo Community Association)** conventions. Python is written to **max line length 88** and **max complexity 16** (`.flake8`); files are UTF-8 with LF endings and 4-space indentation (2 for JSON/YAML/RST/MD).
 
-- **black** — Python formatting
-- **isort** — import ordering
-- **flake8** — linting (`.flake8`)
-- **pylint** (`.pylintrc`, `.pylintrc-mandatory`) — Odoo-aware linting
-- **pyupgrade**, **autoflake** — modernize / clean Python
-- **prettier** (`.prettierrc.yml`) + **eslint** (`.eslintrc.yml`) — JS/CSS/XML assets
-- OCA maintainer-tools — manifest fixing, addon list maintenance
-- generic hooks — trailing whitespace, end-of-file, XML validity, merge-conflict checks
+### What pre-commit actually runs
+
+The hook set is **deliberately small**. The 2020-generation formatters that used to be pinned here — `black`, `isort`, `autoflake`, `prettier`, `pylint`/`pylint-odoo`, the whitespace fixers — no longer build on Python 3.12, so pre-commit died before running a single hook and the workflow was red on every push. They were removed rather than left broken: bringing them back means reformatting the repository in one go (black would rewrite 128 of 302 Python files, isort 151, prettier 167 XML files), which is a decision of its own. The comment at the top of `.pre-commit-config.yaml` records exactly what was dropped and what it would cost to restore.
+
+What remains is what finds real breakage today, without rewriting a line:
+
+| Hook | Purpose |
+|---|---|
+| `bump-manifest-version` (local) | bumps the patch component of `"version"` in `__manifest__.py` for every module with staged changes, and stages the result |
+| `forbidden-files` | fails on leftover `*.rej` files |
+| `check-xml`, `check-yaml` | a malformed view or data file breaks the module at install time |
+| `check-merge-conflict`, `check-case-conflict`, `check-symlinks` | repository hygiene |
+| `check-docstring-first`, `debug-statements` | catches stray `pdb` / misplaced docstrings |
+| `flake8` | **report only** (`--exit-zero`) with `flake8-bugbear`; the repo has a backlog of ~1300 findings, mostly long lines |
 
 ### Install and run pre-commit
 
 ```bash
 pip install pre-commit
 cd odooplm
-pre-commit install        # run automatically on each commit
+pre-commit install          # run automatically on each commit
 pre-commit run --all-files  # run on the whole repo once
 ```
 
 Please make sure `pre-commit run --all-files` is clean before opening a PR.
 
+> **Version bumps are mandatory.** Every commit that touches a module must raise that module's `__manifest__.py` version — the local hook does it for you, so don't fight it. If the *only* staged file in a module is `__manifest__.py` itself, the hook skips it, assuming you set the version on purpose.
+
 ## Module conventions
 
-- Every module needs a valid `__manifest__.py` with at least: `name`, `version` (in `19.0.x.y.z` form), `author` (`OmniaSolutions`), `website`, `category`, `license`, `depends`, `data`.
-- Keep the `depends` list minimal and accurate.
-- Default `license` for new modules is **AGPL-3** unless there's a specific reason otherwise.
+- Every module needs a valid `__manifest__.py` with at least: `name`, `version` (five-part OCA form `19.0.x.y.z`), `author` (`OmniaSolutions`), `maintainer`, `website`, `support`, `category`, `license`, `depends`, `data`.
+- Keep the `depends` list minimal and accurate, and declare Python requirements under `external_dependencies`.
+- Default `license` for new modules is **AGPL-3**. Only the core `plm` module is **LGPL-3** — see [Modules Reference](Modules-Reference#licensing-notes).
+- Repeat the licence header at the top of each source file, matching the module's manifest.
 - Place security rules under `security/`, views under `views/`, reports under `report/`, data under `data/`, and front-end assets under `static/`.
 
 ## Testing
 
-Run the PLM test suites with Odoo's test tags. For example:
+Tests use `odoo.tests.common.TransactionCase` and mix in `PlmEntityCreator` (`plm/tests/entity_creator.py`) for factory helpers. They opt **out** of the standard suite with `@tagged("-standard", "<tag>")`, so they only run when you ask for their tag:
 
 ```bash
-odoo -c odoo.conf -d <db> -i <module> --test-tags=odoo_plm,odoo_plm_web_revision,plm_automatic_weight --stop-after-init
+odoo -c odoo.conf -d <db> -i <module> --test-tags=odoo_plm --stop-after-init
+
+# several suites at once
+odoo -c odoo.conf -d <db> --test-tags=odoo_plm,odoo_plm_web_revision,plm_automatic_weight --stop-after-init
 ```
+
+Existing tags include `odoo_plm`, `odoo_plm_check_in`, `odoo_plm_web_revision`, `plm_automatic_weight`, `odoo_plm_suspended`, `odoo_pack_and_go`, `plm_date_bom`.
 
 When developing views, auto-reload XML with:
 
@@ -94,7 +109,7 @@ Example: `[FIX] | plm_web_3d: correct section plane normal on STEP import`
 
 ## License
 
-By contributing you agree that your contributions are licensed under the same license as the module you modify (**AGPL-3** for most modules, **LGPL-3** for a few — check the module's `__manifest__.py`).
+By contributing you agree that your contributions are licensed under the same license as the module you modify — **AGPL-3** for every module except the core `plm`, which is **LGPL-3**. The `__manifest__.py` of the module is the authoritative source.
 
 ## Contact
 

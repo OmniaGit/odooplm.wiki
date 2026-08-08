@@ -2,41 +2,36 @@
 
 This page covers installing the **OdooPLM server modules** into an existing Odoo instance. For the desktop CAD integration, see [CAD Client Setup](CAD-Client-Setup) after completing these steps.
 
+> 🐳 **Don't have an Odoo instance yet?** Use the official Docker image instead — Odoo, PostgreSQL and the whole PLM suite come up with one `docker compose up`, and there is a `-demo` tag that boots on a populated database. See **[Docker](Docker)**. The rest of this page is for adding OdooPLM to an Odoo you already run.
+
 ## Requirements
 
 | Requirement | Notes |
 |---|---|
 | **Odoo** | 19.0 (this branch). Earlier Odoo versions live on their own branches; pre-v11 is on the [legacy SourceForge project](https://sourceforge.net/projects/openerpplm/). |
 | **PostgreSQL** | As required by your Odoo version. |
-| **Python** | As required by Odoo 19.0, plus the packages below. |
+| **Python** | As required by Odoo 19.0. The core module adds no Python dependency of its own. |
 
 ### Python dependencies
 
-The core `plm` module requires:
+The core `plm` module declares **no external Python dependency** — it installs on a stock Odoo 19.0. The extra packages belong to specific optional modules:
 
-```
-base64io
-```
+| Module | Python packages |
+|---|---|
+| `plm_automated_convertion` | `ezdxf`, `matplotlib`, `cadquery`, `numpy-stl`, `to-3mf` |
+| `plm_pack_and_go` | `base64io` |
+| `plm_auto_translator` | `googletrans`, `polib` |
+| `mirror_document_server` (standalone service) | `flask`, `flask_httpauth` |
 
-The optional batch conversion module (`plm_automated_convertion`) additionally requires the packages listed in `aaa_requirements.txt`:
-
-```
-ezdxf
-matplotlib
-cadquery
-numpy-stl
-to-3mf
-```
-
-Install them with:
+`aaa_requirements.txt` collects the whole set, including the pinned versions the conversion stack needs:
 
 ```bash
 pip install -r aaa_requirements.txt
-# or, minimally, for the core module only:
+# or, only what a specific module needs, e.g.:
 pip install base64io
 ```
 
-> **Note:** `cadquery` and the mesh/3D libraries are only needed if you intend to use server‑side automated CAD conversion. A standard PLM install does **not** require them.
+> **Note:** `cadquery` and the mesh/3D libraries are only needed if you intend to use server-side automated CAD conversion. A standard PLM install does **not** require them — and the **slim** Docker image is built exactly for that case.
 
 ## 1. Get the source
 
@@ -69,7 +64,7 @@ Restart Odoo with the new addons path, update the module list, then install the 
 odoo -c odoo.conf -u all --stop-after-init     # or update the apps list from the UI
 ```
 
-From the Odoo **Apps** menu, search for **Product Lifecycle Management** and install it (technical name: `plm`). This pulls in its dependencies automatically: `base`, `board`, `product`, `mrp`.
+From the Odoo **Apps** menu, search for **Product Lifecycle Management** and install it (technical name: `plm`). This pulls in its dependencies automatically: `base`, `board`, `product`, `mrp`, `stock_account`.
 
 Alternatively, install from the command line:
 
@@ -86,6 +81,18 @@ odoo -c odoo.conf -i plm,plm_engineering,plm_web_3d,plm_web_revision --stop-afte
 ```
 
 See the [Modules Reference](Modules-Reference) for the complete catalogue and dependencies.
+
+## 5. Optional: start from demo data
+
+`plm_demo` fills a fresh database with a complete little product instead of leaving it empty — **LSU-100**, a linear shaft support unit: 12 parts over three BOM levels, a spare BOM per assembly, 29 documents in STEP, 3MF, DXF and PDF with previews, ballooned assembly sheets, document relations and 3D markups with their chatter.
+
+```bash
+odoo -c odoo.conf -i plm_demo --stop-after-init
+```
+
+It pulls in `plm`, `plm_spare` and `plm_web_3d`. Everything is created through the ORM with proper external ids, so uninstalling the module removes the demo data again.
+
+> ⚠️ Meant for evaluation, demonstrations and training. **Do not install it on a production database.**
 
 ## Developer / test flags
 

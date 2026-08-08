@@ -4,6 +4,8 @@ OdooPLM provides a **desktop client** that integrates your CAD editor with the O
 
 Supported CAD editors include **SolidWorks, Solid Edge, Autodesk Inventor, AutoCAD, ThinkDesign, FreeCAD and DraftSight**.
 
+> The client is a **proprietary** application distributed by OmniaSolutions on SourceForge. The server modules in this repository are open source (see [Modules Reference](Modules-Reference#licensing-notes)); the desktop client is not.
+
 ## 1. Download the client
 
 | Build | Link |
@@ -25,13 +27,17 @@ The client connects to Odoo over **HTTP on port 80**. Configure the client login
 > **Login over Odoo.sh / standard hosting:** use port **80** in HTTP. A step-by-step guide for logging in (including the Odoo.sh case) is here:
 > [How to login OdooPLM to Odoo.sh](https://www.omniasolutions.website/blog/our-blog-1/post/login-odooplm-to-odoo-sh-34)
 
-### Trying it against the demo server
+### Trying it without your own install
 
-You can point the client at the public demo to try it without your own install:
+Two options:
 
-- **URL:** `https://www.v15.odooplm.cloud`
-- **Username:** `odooplm`
-- **Password:** `odooplm`
+- **A server of your own, in one command** — run the [Docker](Docker) stack (`-demo` tag for a populated database) and point the client at it. Note that the container exposes **8069**, so put a reverse proxy in front of it for the client's port 80.
+- **The public demo** — point the client at:
+  - **URL:** `https://v19.odooplm.cloud`
+  - **Username:** `admin`
+  - **Password:** `admin`
+
+  For a dedicated evaluation server, ask **info@omniasolutions.eu**.
 
 ## 3. Typical workflow from the CAD editor
 

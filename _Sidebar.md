@@ -2,6 +2,7 @@
 
 **Getting started**
 - [Home](Home)
+- [Run with Docker](Docker)
 - [Installation](Installation)
 - [CAD Client Setup](CAD-Client-Setup)
 
@@ -16,5 +17,6 @@
 
 ---
 [Website](https://odooplm.omniasolutions.website/) ·
-[Live demo](https://www.v15.odooplm.cloud) ·
+[Live demo](https://v19.odooplm.cloud) ·
+[Docker images](https://github.com/OmniaGit/DockerOdooPLM) ·
 [Releases](https://www.omniasolutions.website/page/odoo-plm-release-history)

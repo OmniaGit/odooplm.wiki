@@ -2,6 +2,12 @@
 
 A practical walkthrough of the everyday OdooPLM tasks. This assumes the server modules are installed ([Installation](Installation)) and, where CAD is involved, that the desktop client is connected ([CAD Client Setup](CAD-Client-Setup)). If a term is unfamiliar, check [Core Concepts](Core-Concepts).
 
+## 0. Learn on the demo product first
+
+You don't need your own CAD data to follow this guide. Install **`plm_demo`** (or boot a `-demo` [Docker](Docker) image) and you get **LSU-100**, a linear shaft support unit: 12 parts over three BOM levels, a spare BOM per assembly, 29 STEP / 3MF / DXF / PDF documents with previews, ballooned assembly sheets, the document tree a CAD upload produces, and 3D markups with their chatter.
+
+Open the top assembly and you can walk through almost everything below — BOM structure, revisions, the 3D viewer, the spare parts manual — on data that is already there. Uninstalling the module removes it again.
+
 ## 1. Bringing a CAD design into Odoo
 
 From your CAD editor, with the client connected:
