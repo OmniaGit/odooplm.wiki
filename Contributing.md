@@ -36,6 +36,7 @@ What remains is what finds real breakage today, without rewriting a line:
 | `check-xml`, `check-yaml` | a malformed view or data file breaks the module at install time |
 | `check-merge-conflict`, `check-case-conflict`, `check-symlinks` | repository hygiene |
 | `check-docstring-first`, `debug-statements` | catches stray `pdb` / misplaced docstrings |
+| `sync-requirements` | regenerates `aaa_requirements.txt` from the manifests whenever one changes |
 | `flake8` | **report only** (`--exit-zero`) with `flake8-bugbear`; the repo has a backlog of ~1300 findings, mostly long lines |
 
 ### Install and run pre-commit
@@ -50,6 +51,25 @@ pre-commit run --all-files  # run on the whole repo once
 Please make sure `pre-commit run --all-files` is clean before opening a PR.
 
 > **Version bumps are mandatory.** Every commit that touches a module must raise that module's `__manifest__.py` version — the local hook does it for you, so don't fight it. If the *only* staged file in a module is `__manifest__.py` itself, the hook skips it, assuming you set the version on purpose.
+>
+> A second hook bumps **`plm`** on every commit, whatever changed: its version is the version of the `odooplm` pip package, and PyPI refuses a version it already holds, so a tag built on an unmoved `plm` cannot be published. It stands down when the hook above has already moved `plm`.
+
+### Never edit `aaa_requirements.txt`
+
+It is **generated**. Declare a python package in the `external_dependencies` of the module that imports it, put its version in `scripts/requirements_pins.txt`, and let the generator write the file:
+
+```bash
+python3 scripts/sync_requirements.py           # regenerate
+python3 scripts/sync_requirements.py --check   # fail if it drifted
+```
+
+The manifests carry no versions on purpose — an Odoo manifest states *what* a module imports, never *which release* of it works — which is why the pins live in their own file. The same data produces `extras_require` in `setup.py`, so the requirements file and the published wheel cannot disagree. Editing the file by hand is what let it drift before: `googletrans` and `polib` were declared by a module and missing from it, and `cadquery` was listed twice with two contradictory specifications.
+
+## Releasing
+
+Tag a commit `v19.0.<something>` and `.github/workflows/publish.yml` builds the sdist and wheel, checks the requirements file still matches the manifests, runs `twine check` and publishes [`odooplm`](https://pypi.org/project/odooplm/) to PyPI through an OIDC trusted publisher. The package version is whatever `plm/__manifest__.py` carries at that commit.
+
+The wheel bundles **every** module of the suite, so its declared licence is **AGPL-3** — the stricter of the two in the repository.
 
 ## Module conventions
 
