@@ -46,18 +46,18 @@ That is the non-demo image: it creates the `odooplm` database and installs `plm`
 `docker compose down --volumes` deletes the database and the filestore; the next `docker compose up` rebuilds them.
 
 **The CAD client can't reach my container.**
-The container exposes **8069**, the client expects **HTTP on port 80** — put a reverse proxy in front of it or map the port.
+The container exposes **8069**: point the client at `http://<host>:8069` with the database `odooplm`. Port and protocol are fields on the client login screen, so no reverse proxy is needed unless you want TLS.
 
 ## CAD client connection
 
 **The client can't reach the server.**
-The client connects over **HTTP on port 80** — not directly on 8069. Ensure a reverse proxy or the host exposes port 80. See the [login guide](https://www.omniasolutions.website/blog/our-blog-1/post/login-odooplm-to-odoo-sh-34) for the Odoo.sh case.
+Port and protocol must match how the server is published: **80** in `http` on Odoo.sh, **8069** in `http` on a local [Docker](Docker) stack, **443** in `https` behind your own TLS proxy — where the client must be configured on 443 directly, since it does not follow the 301 from port 80. See the [login guide](https://www.omniasolutions.website/blog/our-blog-1/post/login-odooplm-to-odoo-sh-34) for the Odoo.sh case.
 
 **Login fails with valid credentials.**
 Check that (a) the correct **database** is selected when multiple DBs are hosted, and (b) the Odoo user has the PLM access rights.
 
 **I want to test without my own server.**
-Use the public demo at <https://v19.odooplm.cloud>, user `admin`, password `admin` — or run the `-demo` [Docker](Docker) image locally, same credentials. The older `v15.odooplm.cloud` host is no longer online.
+Use the public demo at <https://v19.odooplm.cloud> — port `443` in `https`, database `odooplm`, user `admin`, password `admin` — or run the `-demo` [Docker](Docker) image locally, same credentials. The older `v15.odooplm.cloud` host is no longer online.
 
 ## Usage
 

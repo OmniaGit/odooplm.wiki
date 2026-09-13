@@ -18,7 +18,14 @@ The stable build is recommended for production. Development/candidate builds exp
 
 ## 2. Connection settings
 
-The client connects to Odoo over **HTTP on port 80**. Configure the client login screen with the address of your Odoo server, the database name, and your Odoo user credentials.
+Configure the client login screen with the address of your Odoo server, its port and protocol, the database name, and your Odoo user credentials. There is no fixed port: the right one depends on how the server is published.
+
+| Server | Protocol | Port | Database |
+|---|---|---|---|
+| Odoo.sh and standard hosting | `http` | **80** | your database name |
+| Public demo `v19.odooplm.cloud` | `https` | **443** | `odooplm` |
+| [Docker](Docker) stack, local | `http` | **8069** | `odooplm` |
+| Your own server behind a TLS proxy | `https` | **443** | your database name |
 
 <p align="center">
   <img src="https://www.omniasolutions.website/web/image/11741/odooPLM_login.png" alt="OdooPLM client login" width="420">
@@ -31,9 +38,11 @@ The client connects to Odoo over **HTTP on port 80**. Configure the client login
 
 Two options:
 
-- **A server of your own, in one command** — run the [Docker](Docker) stack (`-demo` tag for a populated database) and point the client at it. Note that the container exposes **8069**, so put a reverse proxy in front of it for the client's port 80.
+- **A server of your own, in one command** — run the [Docker](Docker) stack (`-demo` tag for a populated database) and point the client straight at `http://<host>:8069`, database `odooplm`. A reverse proxy is only needed if you want TLS, not to reach the container.
 - **The public demo** — point the client at:
   - **URL:** `https://v19.odooplm.cloud`
+  - **Port:** `443`
+  - **Database:** `odooplm`
   - **Username:** `admin`
   - **Password:** `admin`
 
@@ -69,7 +78,7 @@ This makes it possible for non-engineers (sales, purchasing, shop floor) to revi
 
 If the client cannot connect, the most common causes are:
 
-- Wrong port — the client expects **HTTP on port 80**, not 8069 directly. Make sure a reverse proxy or the host exposes port 80.
+- Wrong port or protocol — they must match how the server is published: **80** in `http` on Odoo.sh, **8069** in `http` on a local [Docker](Docker) stack, **443** in `https` behind your own TLS proxy. On a proxy that redirects 80 to 443, configure the client on 443 in `https` directly: the redirect is fine for a browser, but the client's XML-RPC layer does not follow it and the login fails.
 - Wrong database name — if the server hosts multiple databases, the DB name must be set explicitly.
 - Credentials — the user must exist in Odoo and have the PLM access rights.
 

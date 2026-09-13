@@ -64,6 +64,8 @@ That gives you Odoo with the whole community PLM suite in the addons path, a Pos
 A hosted instance is available for evaluation:
 
 - **URL:** <https://v19.odooplm.cloud>
+- **Port:** `443` (`https`) — what the CAD client connects to
+- **Database:** `odooplm`
 - **Username:** `admin`
 - **Password:** `admin`
 
@@ -100,7 +102,7 @@ Pick the path that matches your situation:
 
 Then:
 
-1. **Install and connect the CAD client** — download the client and point it at your server (HTTP, port 80). See [CAD Client Setup](CAD-Client-Setup).
+1. **Install and connect the CAD client** — download the client and point it at your server; the port and protocol depend on how it is published. See [CAD Client Setup](CAD-Client-Setup).
 2. **Learn the workflow** — understand revisions, BOMs and the release lifecycle in [Core Concepts](Core-Concepts), then follow the [User Guide](User-Guide).
 
 The `plm_demo` module installs the same sample product as the demo images into any database, so you can learn on real data before loading your own — see [Modules Reference](Modules-Reference).

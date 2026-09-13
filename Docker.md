@@ -65,7 +65,7 @@ docker compose up               # rebuilds it from scratch
 
 ## Connecting the CAD client to a container
 
-The desktop client expects **HTTP on port 80** (see [CAD Client Setup](CAD-Client-Setup)). The container exposes 8069, so put a reverse proxy in front of it — or map the port — before pointing the client at it.
+Point the client straight at `http://<host>:8069` with the database `odooplm` — port and protocol are fields on its login screen, so nothing has to sit in front of the container (see [CAD Client Setup](CAD-Client-Setup)). A reverse proxy is only needed for TLS, and in that case the client goes to **443 in `https`**, not to 80: a 301 from 80 is fine for a browser, but the client's XML-RPC layer does not follow it.
 
 ## Which install should I use?
 
